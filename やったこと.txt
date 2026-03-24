@@ -1,0 +1,15 @@
+# すべてクリア
+Remove-Item -Recurse -Force dist -ErrorAction SilentlyContinue
+Remove-Item -Recurse -Force node_modules
+Remove-Item -Recurse -Force src-tauri\target
+
+# インストール
+npm install
+
+# ビルドを実行
+npm run build
+npm run tauri dev
+npm run tauri build
+
+
+npm run tauri build -- --debug

@@ -1,0 +1,54 @@
+.file-chooser {
+  border: 2px dashed #646cff;
+  border-radius: 8px;
+  padding: 3rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  background-color: rgba(100, 108, 255, 0.05);
+}
+
+.file-chooser.drag-over {
+  border-color: #535bf2;
+  background-color: rgba(100, 108, 255, 0.15);
+  transform: scale(1.02);
+}
+
+.file-chooser-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.file-icon {
+  color: #646cff;
+  margin-bottom: 1rem;
+}
+
+.file-chooser h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.87);
+}
+
+.file-chooser p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.file-chooser-button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: #646cff;
+  color: white;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 0.5rem;
+}
+
+.file-chooser-button:hover {
+  background-color: #535bf2;
+}

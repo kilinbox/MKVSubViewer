@@ -1,0 +1,83 @@
+.subtitle-viewer {
+  margin-top: 2rem;
+  width: 100%;
+  max-width: 900px;
+}
+
+.subtitle-viewer h3 {
+  margin-bottom: 1rem;
+  color: rgba(255, 255, 255, 0.87);
+}
+
+.loading,
+.no-entries {
+  text-align: center;
+  padding: 2rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.subtitle-list {
+  max-height: 600px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.subtitle-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.subtitle-list::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.subtitle-list::-webkit-scrollbar-thumb {
+  background: rgba(100, 108, 255, 0.5);
+  border-radius: 4px;
+}
+
+.subtitle-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 108, 255, 0.7);
+}
+
+.subtitle-entry {
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-left: 3px solid #646cff;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.subtitle-entry:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  transform: translateX(4px);
+}
+
+.subtitle-timestamp {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-family: 'Courier New', monospace;
+  color: #646cff;
+}
+
+.time-start,
+.time-end {
+  background-color: rgba(100, 108, 255, 0.2);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+.time-separator {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.subtitle-text {
+  color: rgba(255, 255, 255, 0.87);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}

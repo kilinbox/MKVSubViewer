@@ -1,0 +1,136 @@
+import { useState } from 'react';
+import { FileChooser } from './components/FileChooser';
+import { SubtitleTrackList } from './components/SubtitleTrackList';
+import { SubtitleViewer } from './components/SubtitleViewer';
+import { MkvParser } from './mkvParser';
+import { AppState } from './types';
+
+function App() {
+  const [state, setState] = useState<AppState>({
+    subtitleEntries: [],
+    isLoading: false,
+  });
+
+  const handleFileSelected = async (file: File) => {
+    setState((prev) => ({ ...prev, isLoading: true, error: undefined }));
+
+    try {
+      const fileInfo = await MkvParser.analyzeFile(file);
+
+      if (fileInfo.subtitleTracks.length === 0) {
+        setState({
+          subtitleEntries: [],
+          isLoading: false,
+          error: 'No subtitle tracks found in this file',
+        });
+        return;
+      }
+
+      setState({
+        currentFile: fileInfo,
+        subtitleEntries: [],
+        isLoading: false,
+      });
+
+      if (fileInfo.subtitleTracks.length === 1) {
+        handleTrackSelected(0, file);
+      }
+    } catch (error) {
+      setState({
+        subtitleEntries: [],
+        isLoading: false,
+        error: error instanceof Error ? error.message : 'Unknown error occurred',
+      });
+    }
+  };
+
+  const handleTrackSelected = async (trackId: number, file?: File) => {
+    if (!state.currentFile && !file) return;
+
+    setState((prev) => ({ ...prev, isLoading: true, error: undefined }));
+
+    try {
+      const selectedTrack = state.currentFile?.subtitleTracks.find(
+        (t) => t.id === trackId
+      );
+
+      const targetFile = file || state.currentFile?.file;
+
+      if (!targetFile) {
+        throw new Error('File not available for extraction');
+      }
+
+      const entries = await MkvParser.extractSubtitles(targetFile, trackId);
+
+      setState((prev) => ({
+        ...prev,
+        selectedTrack,
+        subtitleEntries: entries,
+        isLoading: false,
+      }));
+    } catch (error) {
+      setState((prev) => ({
+        ...prev,
+        isLoading: false,
+        error: error instanceof Error ? error.message : 'Unknown error occurred',
+      }));
+    }
+  };
+
+  const handleError = (error: string) => {
+    setState((prev) => ({ ...prev, error }));
+  };
+
+  const handleReset = () => {
+    setState({
+      subtitleEntries: [],
+      isLoading: false,
+    });
+  };
+
+  return (
+    <div className="container">
+      <header className="app-header">
+        <h1>MKV Subtitle Viewer</h1>
+        <p>Extract and view subtitles from MKV files</p>
+      </header>
+
+      {state.error && (
+        <div className="error-message">
+          <strong>Error:</strong> {state.error}
+        </div>
+      )}
+
+      {!state.currentFile && (
+        <FileChooser onFileSelected={handleFileSelected} onError={handleError} />
+      )}
+
+      {state.currentFile && !state.selectedTrack && (
+        <>
+          <button className="reset-button" onClick={handleReset}>
+            ← Select Different File
+          </button>
+          <SubtitleTrackList
+            tracks={state.currentFile.subtitleTracks}
+            onTrackSelected={(id) => handleTrackSelected(id)}
+            isLoading={state.isLoading}
+          />
+        </>
+      )}
+
+      {state.selectedTrack && (
+        <>
+          <button className="reset-button" onClick={handleReset}>
+            ← Start Over
+          </button>
+          <SubtitleViewer
+            entries={state.subtitleEntries}
+            isLoading={state.isLoading}
+          />
+        </>
+      )}
+    </div>
+  );
+}
+
+export default App;
